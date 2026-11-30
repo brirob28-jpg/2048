@@ -401,6 +401,8 @@ function AIAgentController(gameManager, aiAgent, options) {
   this.running = false;
   this.calculating = false;
   this.timer = null;
+  this.timerGeneration = 0;
+  this.onError = options && options.onError;
   this.resumeAfterKeepPlaying = false;
 
   this.toggleButton = document.querySelector(".ai-toggle-button");
@@ -550,10 +552,7 @@ AIAgentController.prototype.pause = function () {
   this.running = false;
   this.calculating = false;
 
-  if (this.timer) {
-    window.clearTimeout(this.timer);
-    this.timer = null;
-  }
+  this.clearTimer();
 
   this.updateButtons();
 };
@@ -565,7 +564,8 @@ AIAgentController.prototype.resetAutoplay = function () {
 
   this.resumeAfterKeepPlaying = false;
   this.pause();
-  this.showToggle();
+  if (this.gameManager.isGameTerminated()) this.hideToggle();
+  else this.showToggle();
   this.updateButtons();
 };
 
@@ -586,6 +586,8 @@ AIAgentController.prototype.handleGameStateChange = function () {
     this.stopForGameOver();
   } else if (this.gameManager.won && !this.gameManager.keepPlaying) {
     this.suspendForWin();
+  } else {
+    this.showToggle();
   }
 };
 
@@ -622,6 +624,7 @@ AIAgentController.prototype.continueAfterWin = function () {
 };
 
 AIAgentController.prototype.clearTimer = function () {
+  this.timerGeneration++;
   if (this.timer) {
     window.clearTimeout(this.timer);
     this.timer = null;
@@ -642,12 +645,14 @@ AIAgentController.prototype.showToggle = function () {
 
 AIAgentController.prototype.scheduleNextMove = function (delay) {
   var self = this;
+  var generation = this.timerGeneration;
 
   if (!this.running || this.timer) {
     return;
   }
 
   this.timer = window.setTimeout(function () {
+    if (generation !== self.timerGeneration) return;
     self.timer = null;
     self.playStep();
   }, delay);
@@ -664,7 +669,15 @@ AIAgentController.prototype.playStep = function () {
   }
 
   this.calculating = true;
-  var move = this.aiAgent.getBestMove(this.gameManager.grid, this.depth);
+  var move;
+  try {
+    move = this.aiAgent.getBestMove(this.gameManager.grid, this.depth);
+  } catch (error) {
+    this.pause();
+    if (this.onError) this.onError(error);
+    else throw error;
+    return;
+  }
   this.calculating = false;
 
   if (move === null) {
@@ -684,7 +697,7 @@ AIAgentController.prototype.playStep = function () {
 
 AIAgentController.prototype.updateButtons = function () {
   if (this.toggleButton) {
-    this.toggleButton.textContent = this.running ? "Stop" : "Start";
+    this.toggleButton.textContent = this.running ? "Stop AI" : "Start AI";
     this.toggleButton.classList.toggle("ai-running", this.running);
   }
 };

@@ -1,1 +1,10 @@
 .sass-cache/
+/training-output/
+/training-*/
+/evaluation-*/
+/models/*.json
+/checkpoint*.json
+/2048-learning-model*.json
+/games.csv
+/summary.csv
+/summary.json

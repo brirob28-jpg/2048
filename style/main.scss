@@ -111,7 +111,7 @@ h1.title {
 }
 
 .best-container:after {
-  content: "Best";
+  content: "Best game";
 }
 
 p {
@@ -478,6 +478,8 @@ hr {
 
 .ai-toggle-button {
   display: block;
+  border: 0;
+  font: inherit;
   border-radius: 3px;
   padding: 0 20px;
   text-decoration: none;
@@ -486,7 +488,7 @@ hr {
   line-height: 42px;
   text-align: center;
   box-sizing: border-box;
-  width: 90px;
+  width: 110px;
   cursor: pointer;
   background: #15803d;
 }
@@ -494,6 +496,38 @@ hr {
 .ai-toggle-button.ai-running {
   background: #b91c1c;
 }
+
+.ai-toggle-button:disabled { opacity: 0.5; cursor: default; }
+#train-ai, #save-model { border: 0; border-radius: 3px; padding: 0 14px; height: 40px; color: $bright-text-color; background: #8f7a66; font: inherit; cursor: pointer; }
+#save-model:disabled { opacity: 0.5; cursor: default; }
+#training-stats { clear: both; margin: 0; padding-top: 6px; font-size: 16px; line-height: 1.4; white-space: pre-line; }
+#model-status { clear: both; padding-top: 6px; margin: 0; font-size: 13px; line-height: 1.35; }
+#model-status:empty { display: none; }
+.game-controls label { align-self: center; font-size: 14px; }
+#training-size { align-self: center; }
+.model-settings { clear: both; margin: 6px 0; font-size: 14px; }
+.model-settings summary { cursor: pointer; }
+.model-settings label { display: inline-block; margin: 6px 8px 6px 0; }
+.model-settings input { max-width: 230px; }
+.model-settings-button { margin-top: 12px; }
+.modal-panel button, .model-settings-button { border: 0; border-radius: 3px; padding: 0 14px; height: 40px; color: #f9f6f2; background: #8f7a66; font: inherit; cursor: pointer; }
+.modal-backdrop[hidden] { display: none; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(60, 50, 40, 0.6); }
+.modal-panel { box-sizing: border-box; width: 100%; max-width: 360px; max-height: 90vh; overflow: auto; padding: 20px; border-radius: 6px; background: #faf8ef; box-shadow: 0 4px 18px rgba(0,0,0,0.25); }
+.modal-panel h2 { margin: 0 0 10px; }
+.modal-panel label { display: block; font-weight: bold; }
+.modal-panel input { max-width: 100%; }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.model-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.model-header .model-close { height: 32px; padding: 0 10px; font-size: 24px; line-height: 30px; }
+.modal-panel h3 { margin: 8px 0 4px; font-size: 17px; }
+#model-info { white-space: pre-line; line-height: 1.5; font-size: 15px; }
+.model-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.model-actions button { flex: 1 1 130px; }
+.model-apply { justify-content: flex-end; }
+#model-selection { margin: 10px 0 0; font-size: 14px; overflow-wrap: anywhere; }
+#model-selection:empty, #apply-model[hidden] { display: none; }
+.modal-panel button:disabled { opacity: 0.5; cursor: default; }
 
 .game-explanation {
   margin-top: 50px;
@@ -563,6 +597,7 @@ hr {
     padding: 0;
     margin-top: 0;
   }
+  #train-ai, #save-model { width: 100%; padding: 0; }
 
   // Render the game field at the right width
   @include game-field;

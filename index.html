@@ -30,8 +30,32 @@
       <p class="game-intro">Join the numbers and get to the <strong>2048 tile!</strong></p>
       <div class="game-controls">
         <a class="restart-button">New Game</a>
-        <a class="ai-toggle-button">Start</a>
+        <button type="button" class="ai-toggle-button" disabled>Start AI</button>
+        <button type="button" id="train-ai">Train AI</button>
       </div>
+      <p id="model-status" role="status" aria-live="polite"></p>
+      <p id="training-stats" aria-live="polite"></p>
+    </div>
+
+    <div id="train-dialog" class="modal-backdrop" hidden>
+      <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="train-title" aria-describedby="train-description">
+        <h2 id="train-title">Train AI</h2>
+        <p id="train-description">Choose how many games the AI should practice.</p>
+        <label for="training-size">Training games</label>
+        <select id="training-size"><option value="100">100 games</option><option value="500">500 games</option><option value="1000" selected>1,000 games</option><option value="5000">5,000 games</option><option value="10000">10,000 games</option></select>
+        <div class="modal-actions"><button type="button" id="train-cancel">Cancel</button><button type="button" id="train-begin">Begin Training</button></div>
+      </section>
+    </div>
+    <div id="model-dialog" class="modal-backdrop" hidden>
+      <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="model-title">
+        <div class="model-header"><h2 id="model-title">Model Settings</h2><button type="button" id="model-close" class="model-close" aria-label="Close Model Settings">×</button></div>
+        <h3>Current Model</h3>
+        <p id="model-info"></p>
+        <div class="model-actions"><button type="button" id="upload-model">Upload Model</button><button type="button" id="save-model">Save Model</button></div>
+        <input id="load-model" type="file" accept=".json,application/json" hidden>
+        <p id="model-selection" role="status" aria-live="polite"></p>
+        <div class="modal-actions model-apply"><button type="button" id="apply-model" hidden disabled>Apply Model</button></div>
+      </section>
     </div>
 
     <div class="game-container">
@@ -75,6 +99,8 @@
       </div>
     </div>
 
+    <button type="button" id="model-settings" class="model-settings-button">⚙ Model Settings</button>
+
     <p class="game-explanation">
       <strong class="important">How to play:</strong> Use your <strong>arrow keys</strong> to move the tiles. When two tiles with the same number touch, they <strong>merge into one!</strong>
     </p>
@@ -98,6 +124,11 @@
   <script src="js/local_storage_manager.js"></script>
   <script src="js/game_manager.js"></script>
   <script src="js/ai_agent.js"></script>
+  <script src="js/board_simulator.js"></script>
+  <script src="js/learning_agent.js"></script>
+  <script src="js/browser_model.js"></script>
+  <script src="js/browser_training.js"></script>
+  <script src="js/browser_controls.js"></script>
   <script src="js/application.js"></script>
 </body>
 </html>
